@@ -1,0 +1,21 @@
+name: x402 payTo check
+description: Fail CI when an x402 endpoint's payTo is missing from the seller's own /.well-known/x402 (the check payment guards run before they pay).
+author: StunList
+branding:
+  icon: shield
+  color: green
+inputs:
+  urls:
+    description: Space or newline separated x402 endpoint URLs to check
+    required: true
+  fail-on-review:
+    description: Fail the job when a payTo is not listed in /.well-known/x402
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        URLS: ${{ inputs.urls }}
+        FAIL: ${{ inputs.fail-on-review }}
+      run: bash "${{ github.action_path }}/check.sh"
